@@ -1,0 +1,13 @@
+# Godot
+.godot/
+.mono/
+
+# C# / .NET
+bin/
+obj/
+*.user
+
+# Build and local files
+build/
+.DS_Store
+Thumbs.db
