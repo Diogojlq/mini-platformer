@@ -27,6 +27,10 @@ window/stretch/scale_mode="integer"
 
 project/assembly_name="MiniPlatformer"
 
+[autoload]
+
+GameManager="*res://Scripts/GameManager.cs"
+
 [input]
 
 move_left={
