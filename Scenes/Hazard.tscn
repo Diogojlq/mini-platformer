@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" uid="uid://8ta3u42wmidx" path="res://Assets/Environment/Hazard.png" id="1_hazard"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
+radius = 11.0
+
+[node name="Hazard" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_hazard")
+hframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hazard")

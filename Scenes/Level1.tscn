@@ -1,53 +1,57 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=4]
 
-[ext_resource type="Texture2D" uid="uid://0onqjwl4nqfr" path="res://Assets/Environment/Background.png" id="1_background"]
-[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="2_player"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Background.png" id="1_slnnj"]
+[ext_resource type="TileSet" path="res://Scenes/Tileset.tres" id="2_t3or0"]
+[ext_resource type="PackedScene" path="res://Scenes/Hazard.tscn" id="3_ysn8j"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="4_6ll4n"]
+[ext_resource type="Script" path="res://Scripts/Player.cs" id="5_kylad"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(640, 54)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bdlbp"]
 size = Vector2(32, 360)
 
-[node name="Level1" type="Node2D"]
+[node name="Level1" type="Node2D" unique_id=1081834807]
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=1817753534]
 z_index = -10
-texture = ExtResource("1_background")
+texture = ExtResource("1_slnnj")
 centered = false
 
-[node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(320, 306)
-collision_layer = 1
+[node name="Ground" type="TileMapLayer" parent="." unique_id=193416509]
+tile_map_data = PackedByteArray("AAAAABEAAAAAAAAAAAAAABIAAAADAAAAAAAAABMAAAADAAEAAAABABEAAAABAAAAAAABABIAAAADAAEAAAABABMAAAADAAAAAAACABEAAAABAAAAAAACABIAAAADAAAAAAACABMAAAADAAEAAAADABEAAAABAAAAAAADABIAAAADAAEAAAADABMAAAADAAAAAAAEABEAAAABAAAAAAAEABIAAAADAAAAAAAEABMAAAADAAEAAAAFABEAAAABAAAAAAAFABIAAAADAAEAAAAFABMAAAADAAAAAAAGABEAAAABAAAAAAAGABIAAAADAAAAAAAGABMAAAADAAEAAAAHABEAAAABAAAAAAAHABIAAAADAAEAAAAHABMAAAADAAAAAAAIABEAAAABAAAAAAAIABIAAAADAAAAAAAIABMAAAADAAEAAAAJABEAAAABAAAAAAAJABIAAAADAAEAAAAJABMAAAADAAAAAAAKABEAAAABAAAAAAAKABIAAAADAAAAAAAKABMAAAADAAEAAAALABEAAAABAAAAAAALABIAAAADAAEAAAALABMAAAADAAAAAAAMABEAAAABAAAAAAAMABIAAAADAAAAAAAMABMAAAADAAEAAAANABEAAAABAAAAAAANABIAAAADAAEAAAANABMAAAADAAAAAAAOABEAAAABAAAAAAAOABIAAAADAAAAAAAOABMAAAADAAEAAAAPABEAAAABAAAAAAAPABIAAAADAAEAAAAPABMAAAADAAAAAAAQABEAAAABAAAAAAAQABIAAAADAAAAAAAQABMAAAADAAEAAAARABEAAAABAAAAAAARABIAAAADAAEAAAARABMAAAADAAAAAAASABEAAAABAAAAAAASABIAAAADAAAAAAASABMAAAADAAEAAAATABEAAAABAAAAAAATABIAAAADAAEAAAATABMAAAADAAAAAAAUABEAAAABAAAAAAAUABIAAAADAAAAAAAUABMAAAADAAEAAAAVABEAAAABAAAAAAAVABIAAAADAAEAAAAVABMAAAADAAAAAAAWABEAAAABAAAAAAAWABIAAAADAAAAAAAWABMAAAADAAEAAAAXABEAAAABAAAAAAAXABIAAAADAAEAAAAXABMAAAADAAAAAAAYABEAAAABAAAAAAAYABIAAAADAAAAAAAYABMAAAADAAEAAAAZABEAAAABAAAAAAAZABIAAAADAAEAAAAZABMAAAADAAAAAAAaABEAAAABAAAAAAAaABIAAAADAAAAAAAaABMAAAADAAEAAAAbABEAAAABAAAAAAAbABIAAAADAAEAAAAbABMAAAADAAAAAAAcABEAAAABAAAAAAAcABIAAAADAAAAAAAcABMAAAADAAEAAAAdABEAAAABAAAAAAAdABIAAAADAAEAAAAdABMAAAADAAAAAAAeABEAAAABAAAAAAAeABIAAAADAAAAAAAeABMAAAADAAEAAAAfABEAAAABAAAAAAAfABIAAAADAAEAAAAfABMAAAADAAAAAAAgABEAAAABAAAAAAAgABIAAAADAAAAAAAgABMAAAADAAEAAAAhABEAAAABAAAAAAAhABIAAAADAAEAAAAhABMAAAADAAAAAAAiABEAAAABAAAAAAAiABIAAAADAAAAAAAiABMAAAADAAEAAAAjABEAAAACAAAAAAAjABIAAAADAAEAAAAjABMAAAADAAAAAAAMAA8AAAAAAAEAAAANAA8AAAABAAEAAAAOAA8AAAABAAEAAAAPAA8AAAACAAEAAAAUAA4AAAAAAAEAAAAVAA4AAAABAAEAAAAWAA4AAAABAAEAAAAXAA4AAAACAAEAAAAcAA8AAAAAAAEAAAAdAA8AAAABAAEAAAAeAA8AAAABAAEAAAAfAA8AAAACAAEAAAA=")
+tile_set = ExtResource("2_t3or0")
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=373917141]
 collision_mask = 0
 
-[node name="Dirt" type="Polygon2D" parent="Ground"]
-color = Color(0.796, 0.506, 0.369, 1)
-polygon = PackedVector2Array(-320, 0, 320, 0, 320, 54, -320, 54)
-
-[node name="DirtShade" type="Polygon2D" parent="Ground"]
-color = Color(0.624, 0.353, 0.322, 1)
-polygon = PackedVector2Array(-320, 8, 320, 8, 320, 13, -320, 13)
-
-[node name="Grass" type="Polygon2D" parent="Ground"]
-color = Color(0.212, 0.89, 0.467, 1)
-polygon = PackedVector2Array(-320, 0, 320, 0, 320, 8, -320, 8)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
-position = Vector2(0, 27)
-shape = SubResource("RectangleShape2D_ground")
-
-[node name="Boundaries" type="StaticBody2D" parent="."]
-collision_layer = 1
-collision_mask = 0
-
-[node name="LeftWall" type="CollisionShape2D" parent="Boundaries"]
+[node name="LeftWall" type="CollisionShape2D" parent="Boundaries" unique_id=1091766908]
 position = Vector2(-4, 180)
-shape = SubResource("RectangleShape2D_wall")
+shape = SubResource("RectangleShape2D_bdlbp")
 
-[node name="RightWall" type="CollisionShape2D" parent="Boundaries"]
+[node name="RightWall" type="CollisionShape2D" parent="Boundaries" unique_id=1467625224]
 position = Vector2(644, 180)
-shape = SubResource("RectangleShape2D_wall")
+shape = SubResource("RectangleShape2D_bdlbp")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Hazard150" type="Area2D" parent="." unique_id=1682767642 instance=ExtResource("3_ysn8j")]
+position = Vector2(150, 290)
+collision_layer = 4
+collision_mask = 2
+
+[node name="Hazard330" type="Area2D" parent="." unique_id=1336156712 instance=ExtResource("3_ysn8j")]
+position = Vector2(330, 290)
+collision_layer = 4
+collision_mask = 2
+
+[node name="Hazard486" type="Area2D" parent="." unique_id=1433560209 instance=ExtResource("3_ysn8j")]
+position = Vector2(486, 290)
+collision_layer = 4
+collision_mask = 2
+
+[node name="Hazard594" type="Area2D" parent="." unique_id=1562116163 instance=ExtResource("3_ysn8j")]
+position = Vector2(594, 290)
+collision_layer = 4
+collision_mask = 2
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=914642454 instance=ExtResource("4_6ll4n")]
 position = Vector2(48, 306)
+collision_layer = 2
+script = ExtResource("5_kylad")
