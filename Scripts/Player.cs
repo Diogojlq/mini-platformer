@@ -10,6 +10,9 @@ public partial class Player : CharacterBody2D
     [Export]
     public float MoveSpeed { get; set; } = 120.0f;
 
+    [Export]
+    public float JumpVelocity { get; set; } = -320.0f;
+
     public override void _Ready()
     {
         _sprite = GetNode<Sprite2D>("Sprite");
@@ -21,8 +24,18 @@ public partial class Player : CharacterBody2D
 
         Vector2 velocity = Velocity;
         velocity.X = direction * MoveSpeed;
-        Velocity = velocity;
 
+        if (!IsOnFloor())
+        {
+            velocity += GetGravity() * (float)delta;
+        }
+
+        if (Input.IsActionJustPressed("jump") && IsOnFloor())
+        {
+            velocity.Y = JumpVelocity;
+        }
+
+        Velocity = velocity;
         UpdateSprite(direction, delta);
         MoveAndSlide();
     }
