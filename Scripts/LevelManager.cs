@@ -8,7 +8,8 @@ public partial class LevelManager : Node2D
     private Vector2 _spawn;
     private bool _invulnerable;
     private double _invulnerableTime;
-    private bool _gameOver;
+    private bool _finished;
+    private int _remainingCoins;
 
     public override void _Ready()
     {
@@ -21,11 +22,18 @@ public partial class LevelManager : Node2D
             {
                 area.BodyEntered += OnHazardBodyEntered;
             }
+
+            if (child is Coin coin)
+            {
+                coin.Collected += OnCoinCollected;
+                _remainingCoins++;
+            }
         }
 
         GetNode<Area2D>("KillZone").BodyEntered += OnKillZoneBodyEntered;
 
         GameManager.Instance.GameOver += OnGameOver;
+        GameManager.Instance.Victory += OnVictory;
     }
 
     public override void _Process(double delta)
@@ -36,10 +44,13 @@ public partial class LevelManager : Node2D
 
     public override void _ExitTree()
     {
-        if (GodotObject.IsInstanceValid(GameManager.Instance))
+        if (!GodotObject.IsInstanceValid(GameManager.Instance))
         {
-            GameManager.Instance.GameOver -= OnGameOver;
+            return;
         }
+
+        GameManager.Instance.GameOver -= OnGameOver;
+        GameManager.Instance.Victory -= OnVictory;
     }
 
     private void HandleInvulnerability(double delta)
@@ -58,7 +69,7 @@ public partial class LevelManager : Node2D
 
     private void HandleRestartInput()
     {
-        if (!_gameOver || !Input.IsActionJustPressed("restart"))
+        if (!_finished || !Input.IsActionJustPressed("restart"))
         {
             return;
         }
@@ -97,15 +108,34 @@ public partial class LevelManager : Node2D
             return;
         }
 
+        AudioManager.Instance.PlayHurt();
         _player.Position = _spawn;
         _player.Velocity = Vector2.Zero;
         _invulnerable = true;
         _invulnerableTime = InvulnerabilityDuration;
     }
 
+    private void OnCoinCollected()
+    {
+        _remainingCoins--;
+
+        if (_remainingCoins <= 0)
+        {
+            GameManager.Instance.CompleteLevel();
+        }
+    }
+
     private void OnGameOver()
     {
-        _gameOver = true;
+        _finished = true;
         _player.SetPhysicsProcess(false);
+        AudioManager.Instance.PlayGameOver();
+    }
+
+    private void OnVictory()
+    {
+        _finished = true;
+        _player.SetPhysicsProcess(false);
+        AudioManager.Instance.PlayVictory();
     }
 }

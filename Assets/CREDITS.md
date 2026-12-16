@@ -16,3 +16,8 @@ Arquivos derivados do pacote usados neste projeto:
 - `Environment/Background.png` — composição do fundo (640×360) com tiles de céu e horizonte.
 
 A Kenney não endossa este projeto. O crédito é voluntário nos termos da licença CC0.
+
+## Efeitos sonoros
+
+Os arquivos em `Audio/` (jump, coin, hurt, game over, victory) foram gerados internamente para este projeto e não possuem dependência de terceiros.
+

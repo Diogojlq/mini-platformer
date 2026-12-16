@@ -15,6 +15,9 @@ public partial class GameManager : Node
     [Signal]
     public delegate void GameOverEventHandler();
 
+    [Signal]
+    public delegate void VictoryEventHandler();
+
     public int Score { get; private set; }
 
     public int Lives { get; private set; } = StartingLives;
@@ -52,5 +55,10 @@ public partial class GameManager : Node
         Lives = StartingLives;
         EmitSignal(SignalName.ScoreChanged, Score);
         EmitSignal(SignalName.LivesChanged, Lives);
+    }
+
+    public void CompleteLevel()
+    {
+        EmitSignal(SignalName.Victory);
     }
 }
