@@ -4,6 +4,9 @@ public partial class Coin : Area2D
 {
     private const double FrameDuration = 0.15;
 
+    [Signal]
+    public delegate void CollectedEventHandler();
+
     private Sprite2D _sprite = null!;
     private double _time;
 
@@ -34,6 +37,7 @@ public partial class Coin : Area2D
         if (body is Player)
         {
             GameManager.Instance.AddScore(Value);
+            EmitSignal(SignalName.Collected);
             QueueFree();
         }
     }
