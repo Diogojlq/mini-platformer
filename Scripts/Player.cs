@@ -13,7 +13,7 @@ public partial class Player : CharacterBody2D
     public float MoveSpeed { get; set; } = 120.0f;
 
     [Export]
-    public float JumpVelocity { get; set; } = -320.0f;
+    public float JumpVelocity { get; set; } = -360.0f;
 
     public override void _Ready()
     {
