@@ -2,12 +2,10 @@ using Godot;
 
 public partial class Player : CharacterBody2D
 {
-    private const double WalkFrameDuration = 0.15;
     private const float CoyoteTime = 0.1f;
     private const float JumpBufferTime = 0.1f;
 
-    private Sprite2D _sprite = null!;
-    private double _walkTime;
+    private AnimatedSprite2D _sprite = null!;
     private float _coyoteTimer;
     private float _jumpBufferTimer;
 
@@ -19,7 +17,9 @@ public partial class Player : CharacterBody2D
 
     public override void _Ready()
     {
-        _sprite = GetNode<Sprite2D>("Sprite");
+        _sprite = GetNode<AnimatedSprite2D>("Sprite");
+        _sprite.SpriteFrames = BuildSpriteFrames();
+        _sprite.Play("idle");
     }
 
     public override void _PhysicsProcess(double delta)
@@ -62,28 +62,57 @@ public partial class Player : CharacterBody2D
         }
 
         Velocity = velocity;
-        UpdateSprite(direction, delta);
+        UpdateAnimation(direction);
         MoveAndSlide();
     }
 
-    private void UpdateSprite(float direction, double delta)
+    private void UpdateAnimation(float direction)
     {
-        if (Mathf.IsZeroApprox(direction))
+        if (!IsOnFloor())
         {
-            _sprite.Frame = 0;
-            _walkTime = 0.0;
-            return;
+            _sprite.Play("jump");
+        }
+        else if (Mathf.IsZeroApprox(direction))
+        {
+            _sprite.Play("idle");
+        }
+        else
+        {
+            _sprite.Play("run");
         }
 
-        _sprite.FlipH = direction > 0.0f;
-        _walkTime += delta;
-
-        if (_walkTime < WalkFrameDuration)
+        if (direction != 0.0f)
         {
-            return;
+            _sprite.FlipH = direction < 0.0f;
         }
+    }
 
-        _walkTime -= WalkFrameDuration;
-        _sprite.Frame = _sprite.Frame == 0 ? 1 : 0;
+    private static SpriteFrames BuildSpriteFrames()
+    {
+        var frames = new SpriteFrames();
+        AddAnimation(frames, "idle", "res://Assets/Characters/PlayerIdle.png", 6, 8.0f);
+        AddAnimation(frames, "run", "res://Assets/Characters/PlayerRun.png", 6, 12.0f);
+        AddAnimation(frames, "jump", "res://Assets/Characters/PlayerJump.png", 2, 8.0f);
+        AddAnimation(frames, "hurt", "res://Assets/Characters/PlayerHurt.png", 3, 10.0f);
+        return frames;
+    }
+
+    private static void AddAnimation(SpriteFrames frames, string name, string path, int frameCount, float fps)
+    {
+        var texture = GD.Load<Texture2D>(path);
+        int frameWidth = texture.GetWidth() / frameCount;
+        int frameHeight = texture.GetHeight();
+
+        frames.AddAnimation(name);
+        frames.SetAnimationSpeed(name, fps);
+        frames.SetAnimationLoop(name, true);
+
+        for (int i = 0; i < frameCount; i++)
+        {
+            var atlas = new AtlasTexture();
+            atlas.Atlas = texture;
+            atlas.Region = new Rect2(i * frameWidth, 0, frameWidth, frameHeight);
+            frames.AddFrame(name, atlas);
+        }
     }
 }
