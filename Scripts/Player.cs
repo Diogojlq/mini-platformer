@@ -58,6 +58,7 @@ public partial class Player : CharacterBody2D
             velocity.Y = JumpVelocity;
             _coyoteTimer = 0.0f;
             _jumpBufferTimer = 0.0f;
+            AudioManager.Instance.PlayJump();
         }
 
         Velocity = velocity;

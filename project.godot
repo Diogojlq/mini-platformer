@@ -30,6 +30,7 @@ project/assembly_name="MiniPlatformer"
 [autoload]
 
 GameManager="*res://Scripts/GameManager.cs"
+AudioManager="*res://Scripts/AudioManager.cs"
 
 [input]
 

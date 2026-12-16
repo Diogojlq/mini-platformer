@@ -48,6 +48,7 @@ public partial class Coin : Area2D
         _collected = true;
         GameManager.Instance.AddScore(Value);
         EmitSignal(SignalName.Collected);
+        AudioManager.Instance.PlayCoin();
         AnimateCollect();
     }
 

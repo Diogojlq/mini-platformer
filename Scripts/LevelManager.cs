@@ -108,6 +108,7 @@ public partial class LevelManager : Node2D
             return;
         }
 
+        AudioManager.Instance.PlayHurt();
         _player.Position = _spawn;
         _player.Velocity = Vector2.Zero;
         _invulnerable = true;
@@ -128,11 +129,13 @@ public partial class LevelManager : Node2D
     {
         _finished = true;
         _player.SetPhysicsProcess(false);
+        AudioManager.Instance.PlayGameOver();
     }
 
     private void OnVictory()
     {
         _finished = true;
         _player.SetPhysicsProcess(false);
+        AudioManager.Instance.PlayVictory();
     }
 }
