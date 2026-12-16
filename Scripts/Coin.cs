@@ -9,6 +9,7 @@ public partial class Coin : Area2D
 
     private Sprite2D _sprite = null!;
     private double _time;
+    private bool _collected;
 
     [Export]
     public int Value { get; set; } = 10;
@@ -21,6 +22,11 @@ public partial class Coin : Area2D
 
     public override void _Process(double delta)
     {
+        if (_collected)
+        {
+            return;
+        }
+
         _time += delta;
 
         if (_time < FrameDuration)
@@ -34,11 +40,24 @@ public partial class Coin : Area2D
 
     private void OnBodyEntered(Node2D body)
     {
-        if (body is Player)
+        if (_collected || body is not Player)
         {
-            GameManager.Instance.AddScore(Value);
-            EmitSignal(SignalName.Collected);
-            QueueFree();
+            return;
         }
+
+        _collected = true;
+        GameManager.Instance.AddScore(Value);
+        EmitSignal(SignalName.Collected);
+        AnimateCollect();
+    }
+
+    private void AnimateCollect()
+    {
+        _sprite.Scale = Vector2.One;
+
+        Tween tween = CreateTween();
+        tween.TweenProperty(_sprite, "scale", new Vector2(1.6f, 1.6f), 0.12);
+        tween.Parallel().TweenProperty(_sprite, "modulate:a", 0.0f, 0.12);
+        tween.TweenCallback(Callable.From(QueueFree));
     }
 }
