@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfjt7rairbsjl"
-path="res://.godot/imported/Tileset.png-5baba4eb144119adf415ea6865d14e60.ctex"
+uid="uid://ibsc2y74rxkr"
+path="res://.godot/imported/PlayerRun.png-461a81ac0d188ac5b2b0fc09e7c9c098.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Environment/Tileset.png"
-dest_files=["res://.godot/imported/Tileset.png-5baba4eb144119adf415ea6865d14e60.ctex"]
+source_file="res://Assets/Characters/PlayerRun.png"
+dest_files=["res://.godot/imported/PlayerRun.png-461a81ac0d188ac5b2b0fc09e7c9c098.ctex"]
 
 [params]
 

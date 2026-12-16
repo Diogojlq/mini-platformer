@@ -22,6 +22,6 @@ public partial class Hazard : Area2D
         }
 
         _time -= FrameDuration;
-        _sprite.Frame = (_sprite.Frame + 1) % 3;
+        _sprite.Frame = (_sprite.Frame + 1) % 5;
     }
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8ta3u42wmidx"
-path="res://.godot/imported/Hazard.png-9cadc35e669ad5c21b2be81722e1ce8f.ctex"
+uid="uid://brkkd5ej20g1r"
+path="res://.godot/imported/TilesetSGE.png-229dc2364ce4b72536fc142b99f37c35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Environment/Hazard.png"
-dest_files=["res://.godot/imported/Hazard.png-9cadc35e669ad5c21b2be81722e1ce8f.ctex"]
+source_file="res://Assets/Environment/TilesetSGE.png"
+dest_files=["res://.godot/imported/TilesetSGE.png-229dc2364ce4b72536fc142b99f37c35.ctex"]
 
 [params]
 

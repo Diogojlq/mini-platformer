@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du1ye7ny10xr8"
-path="res://.godot/imported/Coin.png-09b7bb1a43c1b8e6ba633d44a3005a27.ctex"
+uid="uid://coaoipjt6cdaa"
+path="res://.godot/imported/TilesetSGE2.png-d0e2cffd1c9580dec1798d956d67cb97.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Environment/Coin.png"
-dest_files=["res://.godot/imported/Coin.png-09b7bb1a43c1b8e6ba633d44a3005a27.ctex"]
+source_file="res://Assets/Environment/TilesetSGE2.png"
+dest_files=["res://.godot/imported/TilesetSGE2.png-d0e2cffd1c9580dec1798d956d67cb97.ctex"]
 
 [params]
 
