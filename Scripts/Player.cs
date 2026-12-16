@@ -49,7 +49,7 @@ public partial class Player : CharacterBody2D
             return;
         }
 
-        _sprite.FlipH = direction < 0.0f;
+        _sprite.FlipH = direction > 0.0f;
         _walkTime += delta;
 
         if (_walkTime < WalkFrameDuration)
