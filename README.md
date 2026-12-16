@@ -2,38 +2,42 @@
 
 A 2D platformer built with Godot 4 and C#. This project is a study in tight movement, atmosphere, and exploration, inspired by games such as Hollow Knight.
 
-The current goal is a small but complete MVP: move, jump, collect coins, lose and regain lives, and finish the level.
+The current goal is a small but complete MVP: move, jump, collect batteries, lose and regain lives, and finish the level.
 
 ## Status
 
 Implemented so far:
 
-- Horizontal movement with a two-frame walk animation and sprite flipping.
-- Jump with ground detection (no double jump).
+- Horizontal movement with animated run and sprite flipping.
+- Jump with ground detection, coyote time, and jump buffer (no double jump).
 - Tile-based level with ground, floating platforms, pits, and hazards.
-- Collectible coins worth 10 points each.
+- Collectible batteries worth 10 points each, with a collect animation.
 - Lives system: 3 lives, losing one on hazard or fall, respawning at the spawn point with 1 second of invulnerability.
 - HUD showing score and lives.
 - Score tracking stored in the global GameManager.
 - Game over message and restart with the R key.
+- Victory condition: collect all batteries to finish the level.
 - Main menu with Play and Quit.
+- Basic sound effects (jump, collect, hurt, game over, victory).
 
 Still to come:
 
-- Victory condition (collect all coins).
-- Polish and audio.
+- More levels.
+- Background music.
+- Moving enemies and additional mechanics.
 
 ## Controls
 
 - Move left: A or Left Arrow.
 - Move right: D or Right Arrow.
 - Jump: Space, W, or Up Arrow.
+- Restart (on game over or victory): R.
 
 ## Tech stack
 
 - Engine: Godot 4.7 .NET (C#).
 - Physics: CharacterBody2D.
-- Art: Kenney Pixel Platformer 1.2 (CC0). See `Assets/CREDITS.md`.
+- Art: Super Grotto Escape by ansimuz (public domain / CC0). See `Assets/CREDITS.md`.
 
 ## Requirements
 
@@ -66,9 +70,9 @@ dotnet build MiniPlatformer.sln
 ```text
 mini-platformer/
 ├── Assets/
-│   ├── Characters/       Player sprites
-│   ├── Environment/      Tiles, coins, hazards, and background
-│   ├── Audio/            Reserved for future audio assets
+│   ├── Audio/            Sound effects (jump, collect, hurt, game over, victory)
+│   ├── Characters/       Player sprites (idle, run, jump, hurt)
+│   ├── Environment/      Tileset, parallax layers, bat, and battery
 │   ├── CREDITS.md        Asset credits and licenses
 │   └── Licenses/
 ├── Scenes/
@@ -80,8 +84,10 @@ mini-platformer/
 │   ├── Player.tscn
 │   └── Tileset.tres
 ├── Scripts/
+│   ├── AudioManager.cs
 │   ├── Coin.cs
 │   ├── GameManager.cs
+│   ├── Hazard.cs
 │   ├── Hud.cs
 │   ├── LevelManager.cs
 │   ├── MainMenu.cs
@@ -94,4 +100,4 @@ mini-platformer/
 
 ## Credits
 
-Pixel art comes from the Kenney Pixel Platformer pack, licensed under CC0. See `Assets/CREDITS.md` for details.
+Art comes from the Super Grotto Escape pack by ansimuz (public domain / CC0). Sound effects are generated in-project. See `Assets/CREDITS.md` for details.
