@@ -22,6 +22,18 @@ public partial class Hud : CanvasLayer
         _livesLabel.Text = $"Lives: {GameManager.Instance.Lives}";
     }
 
+    public override void _ExitTree()
+    {
+        if (!GodotObject.IsInstanceValid(GameManager.Instance))
+        {
+            return;
+        }
+
+        GameManager.Instance.ScoreChanged -= OnScoreChanged;
+        GameManager.Instance.LivesChanged -= OnLivesChanged;
+        GameManager.Instance.GameOver -= OnGameOver;
+    }
+
     private void OnScoreChanged(int score)
     {
         _scoreLabel.Text = $"Score: {score}";

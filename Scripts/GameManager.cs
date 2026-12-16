@@ -45,4 +45,12 @@ public partial class GameManager : Node
             EmitSignal(SignalName.GameOver);
         }
     }
+
+    public void ResetRun()
+    {
+        Score = 0;
+        Lives = StartingLives;
+        EmitSignal(SignalName.ScoreChanged, Score);
+        EmitSignal(SignalName.LivesChanged, Lives);
+    }
 }

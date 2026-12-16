@@ -8,6 +8,7 @@ public partial class LevelManager : Node2D
     private Vector2 _spawn;
     private bool _invulnerable;
     private double _invulnerableTime;
+    private bool _gameOver;
 
     public override void _Ready()
     {
@@ -29,6 +30,20 @@ public partial class LevelManager : Node2D
 
     public override void _Process(double delta)
     {
+        HandleInvulnerability(delta);
+        HandleRestartInput();
+    }
+
+    public override void _ExitTree()
+    {
+        if (GodotObject.IsInstanceValid(GameManager.Instance))
+        {
+            GameManager.Instance.GameOver -= OnGameOver;
+        }
+    }
+
+    private void HandleInvulnerability(double delta)
+    {
         if (!_invulnerable)
         {
             return;
@@ -39,6 +54,17 @@ public partial class LevelManager : Node2D
         {
             _invulnerable = false;
         }
+    }
+
+    private void HandleRestartInput()
+    {
+        if (!_gameOver || !Input.IsActionJustPressed("restart"))
+        {
+            return;
+        }
+
+        GameManager.Instance.ResetRun();
+        GetTree().ReloadCurrentScene();
     }
 
     private void OnHazardBodyEntered(Node2D body)
@@ -79,6 +105,7 @@ public partial class LevelManager : Node2D
 
     private void OnGameOver()
     {
+        _gameOver = true;
         _player.SetPhysicsProcess(false);
     }
 }
