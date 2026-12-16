@@ -21,3 +21,19 @@ A Kenney não endossa este projeto. O crédito é voluntário nos termos da lice
 
 Os arquivos em `Audio/` (jump, coin, hurt, game over, victory) foram gerados internamente para este projeto e não possuem dependência de terceiros.
 
+## ansimuz — Super Grotto Escape
+
+- Autor: ansimuz (Luis Zuno)
+- Pacote: Super Grotto Escape — Free Metroidvania Pixel Art Asset Pack
+- Origem: https://ansimuz.itch.io/super-grotto-escape-pack
+- Licença: domínio público / CC0 (sem atribuição obrigatória). Texto em `Licenses/SuperGrottoEscape-public-license.pdf`.
+
+Arquivos usados neste projeto:
+
+- `Characters/PlayerIdle.png`, `PlayerRun.png`, `PlayerJump.png`, `PlayerHurt.png` — sprites do personagem.
+- `Environment/Bat.png` — obstáculo voador (morcego).
+- `Environment/Battery.png` — coletável.
+- `Environment/BgBack.png`, `BgFar.png`, `BgMiddle.png` — camadas de parallax.
+- `Environment/TilesetSGE.png`, `TilesetSGE2.png` — tiles 16x16.
+
+
