@@ -15,11 +15,11 @@ Implemented so far:
 - Lives system: 3 lives, losing one on hazard or fall, respawning at the spawn point with 1 second of invulnerability.
 - HUD showing score and lives.
 - Score tracking stored in the global GameManager.
+- Game over message and restart with the R key.
 
 Still to come:
 
 - Main menu.
-- Game over screen and restart.
 - Victory condition (collect all coins).
 - Polish and audio.
 
