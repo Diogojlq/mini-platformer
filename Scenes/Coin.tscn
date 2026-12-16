@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" uid="uid://qld2357jk0js" path="res://Scripts/Coin.cs" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://du1ye7ny10xr8" path="res://Assets/Environment/Coin.png" id="2_coin"]
+[ext_resource type="Texture2D" uid="uid://x2cnqisvs1tf" path="res://Assets/Environment/Battery.png" id="2_coin"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
-radius = 7.0
+radius = 9.0
 
 [node name="Coin" type="Area2D"]
 collision_layer = 3
