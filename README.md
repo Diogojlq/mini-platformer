@@ -16,10 +16,10 @@ Implemented so far:
 - HUD showing score and lives.
 - Score tracking stored in the global GameManager.
 - Game over message and restart with the R key.
+- Main menu with Play and Quit.
 
 Still to come:
 
-- Main menu.
 - Victory condition (collect all coins).
 - Polish and audio.
 
@@ -74,13 +74,17 @@ mini-platformer/
 ├── Scenes/
 │   ├── Coin.tscn
 │   ├── Hazard.tscn
+│   ├── HUD.tscn
 │   ├── Level1.tscn
+│   ├── MainMenu.tscn
 │   ├── Player.tscn
 │   └── Tileset.tres
 ├── Scripts/
 │   ├── Coin.cs
 │   ├── GameManager.cs
+│   ├── Hud.cs
 │   ├── LevelManager.cs
+│   ├── MainMenu.cs
 │   └── Player.cs
 ├── MiniPlatformer.csproj
 ├── MiniPlatformer.sln
