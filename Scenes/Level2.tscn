@@ -1,0 +1,152 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Scripts/LevelManager.cs" id="1_1je60"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/BgBack.png" id="2_ycmr1"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/BgFar.png" id="3_2jwna"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/BgMiddle.png" id="4_sgc6j"]
+[ext_resource type="TileSet" path="res://Scenes/Tileset.tres" id="5_xx40l"]
+[ext_resource type="PackedScene" path="res://Scenes/Hazard.tscn" id="6_utdxf"]
+[ext_resource type="Script" path="res://Scripts/Hazard.cs" id="7_8wk15"]
+[ext_resource type="PackedScene" path="res://Scenes/Coin.tscn" id="8_bgqvi"]
+[ext_resource type="Script" path="res://Scripts/Coin.cs" id="9_6cjmx"]
+[ext_resource type="PackedScene" path="res://Scenes/HUD.tscn" id="10_s6bta"]
+[ext_resource type="Script" path="res://Scripts/Hud.cs" id="11_lt7tp"]
+[ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="12_ibolw"]
+[ext_resource type="Script" path="res://Scripts/Player.cs" id="13_6skh4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0way5"]
+size = Vector2(32, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cw30w"]
+size = Vector2(640, 40)
+
+[node name="Level2" type="Node2D" unique_id=794352170]
+script = ExtResource("1_1je60")
+
+[node name="BgBack" type="Sprite2D" parent="." unique_id=1835319507]
+z_index = -30
+scale = Vector2(2.2, 1.6)
+texture = ExtResource("2_ycmr1")
+centered = false
+
+[node name="BgFar0" type="Sprite2D" parent="." unique_id=1286290005]
+z_index = -25
+position = Vector2(0, 120)
+texture = ExtResource("3_2jwna")
+centered = false
+
+[node name="BgMiddle0" type="Sprite2D" parent="." unique_id=1394804239]
+z_index = -20
+position = Vector2(0, 120)
+texture = ExtResource("4_sgc6j")
+centered = false
+
+[node name="BgFar1" type="Sprite2D" parent="." unique_id=342438796]
+z_index = -25
+position = Vector2(352, 120)
+texture = ExtResource("3_2jwna")
+centered = false
+
+[node name="BgMiddle1" type="Sprite2D" parent="." unique_id=1992239385]
+z_index = -20
+position = Vector2(368, 120)
+texture = ExtResource("4_sgc6j")
+centered = false
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1627134980]
+tile_map_data = PackedByteArray("AAAAABQAAAADAAgAAAAAABUAAAACAAgAAAABABQAAAADAAgAAAABABUAAAACAAgAAAACABQAAAADAAgAAAACABUAAAACAAgAAAADABQAAAADAAgAAAADABUAAAACAAgAAAAEABQAAAADAAgAAAAEABUAAAACAAgAAAAFABQAAAADAAgAAAAFABUAAAACAAgAAAAGABQAAAADAAgAAAAGABUAAAACAAgAAAAHABQAAAADAAgAAAAHABUAAAACAAgAAAAIABQAAAADAAgAAAAIABUAAAACAAgAAAAJABQAAAADAAgAAAAJABUAAAACAAgAAAAKABQAAAADAAgAAAAKABUAAAACAAgAAAALABQAAAADAAgAAAALABUAAAACAAgAAAAMABQAAAADAAgAAAAMABUAAAACAAgAAAANABQAAAADAAgAAAANABUAAAACAAgAAAAOABQAAAADAAgAAAAOABUAAAACAAgAAAAPABQAAAADAAgAAAAPABUAAAACAAgAAAAQABQAAAADAAgAAAAQABUAAAACAAgAAAARABQAAAADAAgAAAARABUAAAACAAgAAAASABQAAAADAAgAAAASABUAAAACAAgAAAATABQAAAADAAgAAAATABUAAAACAAgAAAAUABQAAAADAAgAAAAUABUAAAACAAgAAAAVABQAAAADAAgAAAAVABUAAAACAAgAAAAWABQAAAADAAgAAAAWABUAAAACAAgAAAAXABQAAAADAAgAAAAXABUAAAACAAgAAAAYABQAAAADAAgAAAAYABUAAAACAAgAAAAZABQAAAADAAgAAAAZABUAAAACAAgAAAAaABQAAAADAAgAAAAaABUAAAACAAgAAAAbABQAAAADAAgAAAAbABUAAAACAAgAAAAcABQAAAADAAgAAAAcABUAAAACAAgAAAAdABQAAAADAAgAAAAdABUAAAACAAgAAAAeABQAAAADAAgAAAAeABUAAAACAAgAAAAfABQAAAADAAgAAAAfABUAAAACAAgAAAAgABQAAAADAAgAAAAgABUAAAACAAgAAAAhABQAAAADAAgAAAAhABUAAAACAAgAAAAiABQAAAADAAgAAAAiABUAAAACAAgAAAAjABQAAAADAAgAAAAjABUAAAACAAgAAAAkABQAAAADAAgAAAAkABUAAAACAAgAAAAlABQAAAADAAgAAAAlABUAAAACAAgAAAAmABQAAAADAAgAAAAmABUAAAACAAgAAAAnABQAAAADAAgAAAAnABUAAAACAAgAAAAEABEAAAADAAgAAAAFABEAAAADAAgAAAAGABEAAAADAAgAAAAHABEAAAADAAgAAAAKAA8AAAADAAgAAAALAA8AAAADAAgAAAAMAA8AAAADAAgAAAANAA8AAAADAAgAAAAQAA0AAAADAAgAAAARAA0AAAADAAgAAAASAA0AAAADAAgAAAATAA0AAAADAAgAAAAWAAsAAAADAAgAAAAXAAsAAAADAAgAAAAYAAsAAAADAAgAAAAZAAsAAAADAAgAAAAcAAkAAAADAAgAAAAdAAkAAAADAAgAAAAeAAkAAAADAAgAAAAfAAkAAAADAAgAAAAhAAcAAAADAAgAAAAiAAcAAAADAAgAAAAjAAcAAAADAAgAAAAkAAcAAAADAAgAAAA=")
+tile_set = ExtResource("5_xx40l")
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=1030721803]
+collision_mask = 0
+
+[node name="Wall" type="CollisionShape2D" parent="Boundaries" unique_id=2126750811]
+position = Vector2(-4, 180)
+shape = SubResource("RectangleShape2D_0way5")
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="Boundaries" unique_id=1499383564]
+position = Vector2(644, 180)
+shape = SubResource("RectangleShape2D_0way5")
+
+[node name="Hazard240" type="Area2D" parent="." unique_id=291891423 instance=ExtResource("6_utdxf")]
+position = Vector2(240, 304)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("7_8wk15")
+
+[node name="Hazard360" type="Area2D" parent="." unique_id=426753297 instance=ExtResource("6_utdxf")]
+position = Vector2(360, 304)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("7_8wk15")
+
+[node name="Hazard600" type="Area2D" parent="." unique_id=172342917 instance=ExtResource("6_utdxf")]
+position = Vector2(600, 304)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("7_8wk15")
+
+[node name="Coin1" type="Area2D" parent="." unique_id=1390803201 instance=ExtResource("8_bgqvi")]
+position = Vector2(96, 260)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin2" type="Area2D" parent="." unique_id=1604512968 instance=ExtResource("8_bgqvi")]
+position = Vector2(192, 228)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin3" type="Area2D" parent="." unique_id=1323161060 instance=ExtResource("8_bgqvi")]
+position = Vector2(288, 196)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin4" type="Area2D" parent="." unique_id=561127439 instance=ExtResource("8_bgqvi")]
+position = Vector2(384, 164)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin5" type="Area2D" parent="." unique_id=1828751666 instance=ExtResource("8_bgqvi")]
+position = Vector2(480, 132)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin6" type="Area2D" parent="." unique_id=1368882936 instance=ExtResource("8_bgqvi")]
+position = Vector2(560, 100)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin7" type="Area2D" parent="." unique_id=1398689148 instance=ExtResource("8_bgqvi")]
+position = Vector2(200, 296)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="Coin8" type="Area2D" parent="." unique_id=858900498 instance=ExtResource("8_bgqvi")]
+position = Vector2(420, 296)
+collision_layer = 3
+collision_mask = 2
+script = ExtResource("9_6cjmx")
+
+[node name="KillZone" type="Area2D" parent="." unique_id=1099250418]
+collision_layer = 5
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=103702514]
+position = Vector2(320, 380)
+shape = SubResource("RectangleShape2D_cw30w")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=212982907 instance=ExtResource("10_s6bta")]
+layer = 10
+script = ExtResource("11_lt7tp")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=34769107 instance=ExtResource("12_ibolw")]
+position = Vector2(48, 320)
+collision_layer = 2
+script = ExtResource("13_6skh4")
